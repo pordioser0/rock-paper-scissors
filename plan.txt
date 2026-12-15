@@ -1,0 +1,13 @@
+## playRound()
+
+-CASES where the user wins (truthy):
+  IF humanChoice is EQUAL to "rock" AND computerChoice is EQUAL to "scissors"
+  OR
+  IF humanChoice is EQUAL to "scissors" AND computerChoice is EQUAL to "paper"
+  OR
+  IF humanChoice is EQUAL to "paper" AND computerChoice is EQUAL to "rock"
+
+-CASES where the computer wins (falsy): The opposites from the above.
+
+-CASES when there's a draw:
+  IF humanChoice is EQUAL to computerChoice
