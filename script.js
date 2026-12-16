@@ -12,7 +12,7 @@ function playGame() {
     // Initialize variable that will contain the random choice
     let computerChoice;
 
-    console.log(randomNumber);
+    // console.log(randomNumber);
 
     // Pass the random number through conditionals to pick a choice
     if (randomNumber <= 3.33) {
