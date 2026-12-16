@@ -5,9 +5,9 @@ function playGame() {
   let humanScore = 0;
   let computerScore = 0;
   
-  // Generate a random number compare and return random choice
+  // Generate a random number, then compare and return random choice
   function getComputerChoice() {
-    //Generate a random number from 1 to 10
+    //Generate a random number between 1 and 10
     let randomNumber = Math.random() * 10;
     // Initialize variable that will contain the random choice
     let computerChoice;
@@ -43,7 +43,7 @@ function playGame() {
   // Function to play a single round
   function playRound(humanChoice, computerChoice) {
 
-    // Cases where the user wins the round
+    // Cases when the user wins the round against the computer
     if ((humanChoice === "rock" && computerChoice === "scissors")
       || (humanChoice === "scissors" && computerChoice === "paper")
       || (humanChoice === "paper" && computerChoice === "rock")
@@ -53,11 +53,11 @@ function playGame() {
 
       console.log(`You win! ${humanChoice} beats ${computerChoice}. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
 
-      // Case where there's a tie
+      // Case when there's a tie
     } else if (humanChoice === computerChoice) {;
       console.log(`This round is a tie. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
     } else {
-      // If none of the cases where the user wins comes true, increment the computer's score
+      // If none of the cases where the user wins comes true, the computer wins
       computerScore++;
 
       console.log(`You lose! ${computerChoice} beats ${humanChoice}. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
@@ -81,10 +81,10 @@ function playGame() {
     (humanScore === computerScore) ? `It's over with a draw: ${humanScore} vs. ${computerScore}.` :
     `You lose the game! ${humanScore} vs. ${computerScore}.`;
 
-  // Show who won the game
+  // Show who won the entire game
   console.log(declareWinner);
 }
 
-// Call the game to run
+// Run the game
 playGame();
 
