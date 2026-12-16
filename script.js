@@ -1,10 +1,9 @@
-
-// Initialize score variables
-const humanScore = 0;
-const computerScore = 0;
-
 // Main function that encapsules everything
 function playGame() {
+
+  // Initialize score variables
+  let humanScore = 0;
+  let computerScore = 0;
   
   // Generate a random number compare and return random choice
   function getComputerChoice() {
@@ -13,7 +12,7 @@ function playGame() {
     // Initialize variable that will contain the random choice
     let computerChoice;
 
-    // console.log(randomNumber);
+    console.log(randomNumber);
 
     // Pass the random number through conditionals to pick a choice
     if (randomNumber <= 3.33) {
@@ -65,24 +64,27 @@ function playGame() {
     }
   }
 
-  // Assign function calls in variables to pass as arguments later
-  const humanSelection = getHumanChoice();
-  const computerSelection = getComputerChoice();
+  // Loop of 5 iterations for each game round
+    for (let i = 1; i <= 5; i++) {
+      console.log(`⎯ Round #${i} ⎯`);
 
-  // Call the playRound function
-  playRound(humanSelection, computerSelection);
+    // Assign function calls in variables to pass as arguments later
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    // Call the playRound function
+    playRound(humanSelection, computerSelection);
+    }
+
+  // Compare the final scores and store the string inside a variable
+  let declareWinner = (humanScore > computerScore) ? `You win, congratulations! ${humanScore} vs. ${computerScore}.` :
+    (humanScore === computerScore) ? `It's over with a draw: ${humanScore} vs. ${computerScore}.` :
+    `You lose the game! ${humanScore} vs. ${computerScore}.`;
+
+  // Show who won the game
+  console.log(declareWinner);
 }
 
-// Loop of 5 iterations for each game round
-for (let i = 1; i <= 5; i++) {
-  console.log(`⎯ Round #${i} ⎯`);
-  playGame();
-}
+// Call the game to run
+playGame();
 
-// Compare the final scores and store the string inside a variable
-let declareWinner = (humanScore > computerScore) ? `You win, congratulations! ${humanScore} vs. ${computerScore}.` :
-  (humanScore === computerScore) ? `It's over with a draw: ${humanScore} vs. ${computerScore}.` :
-  `You lose the game! ${humanScore} vs. ${computerScore}.`;
-
-// Show who won the game
-console.log(declareWinner);
