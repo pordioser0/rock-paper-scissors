@@ -1,1 +1,33 @@
-# rock-paper-scissors
+# Rock, Paper or Scissors (Project)
+
+A simple rock, paper or scissors game played on the Javascript console.
+
+This project was created as part of The Odin Project, making use of everything learned about Javascript basics.
+
+## Preview
+
+![Rock, Paper or Scissors Project Preview](./preview.png)
+
+## Live Demo
+
+[View Live Demo](https://pordioser0.github.io/rock-paper-scissors/)
+
+## Features
+
+- Prompt pop up to input your choice
+- Nice title header
+
+## Technologies Used
+
+- **HTML5** - Structure and content of the page
+- **JavaScript** - Implement complex features on the page 
+
+## What I Learned
+
+- Initialize/Assign variables
+- Data Types, Operators and Conditionals
+- Debugging with Javascript Developer Tools
+- Declare Functions and Functions Expressions
+- Write pseudocode and comments
+- Understand Errors
+- Loops
