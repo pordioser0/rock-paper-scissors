@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap');
+
+body {
+  box-sizing: border-box;
+  background-color: #F9F6EE;
+}
+
+.title {
+  font-family: "Gloria Hallelujah", cursive;
+  font-weight: 900;
+  font-style: normal;
+  text-align: center;
+}
+
+.game-body {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-color: yellow;
+}
+
+#playerChoices {
+  width: 50%;
+  display: flex;
+  justify-content: right;
+  align-content: center;
+  gap: 20px;
+  background-color:red;
+}
+
+#rock,
+ #paper,
+ #scissors {
+  width: 150px;
+ }
+
+.computer-side {
+  width: 50%;
+  display: flex;
+  justify-content: left;
+  background-color: blue;
+}
+
+.computer-choice {
+  width: 150px;
+  align-content: center;
+  text-align: center;
+}
+
+.score {
+  width: 50px;
+  flex-shrink: 0;
+  align-content: center;
+  text-align: center;
+  background-color: pink;
+}
+
+#win {
+  color: green;
+}
