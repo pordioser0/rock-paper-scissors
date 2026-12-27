@@ -1,80 +1,110 @@
+// Initialize score variables
+let humanScore = 0;
+let computerScore = 0;
+let roundCount = 1;
 
-function playGame() {
+// Finds out which button was clicked and updates humanChoice value
+function getHumanChoice(event) {
+  let target = event.target;
+  let humanChoice;
 
-  // Initialize score variables
-  let humanScore = 0;
-  let computerScore = 0;
-  
-  // Generates a random number to compare and returns a random choice
-  function getComputerChoice() {
-    let computerChoice;
-    let randomNumber = Math.random() * 10;
-
-    // Pass random number through conditionals to pick a choice
-    if (randomNumber <= 3.33) {
-      computerChoice = "rock";
-    } else if (randomNumber <= 6.66) {
-      computerChoice = "paper";
-    } else {
-      computerChoice = "scissors";
-    }
-
-    console.log(`PC picked: ${computerChoice}`);
-
-    return computerChoice;
+  switch (target.id) {
+    case "rock":
+      return (humanChoice = target.value);
+    case "paper":  
+      return (humanChoice = target.value);
+    case "scissors":  
+      return (humanChoice = target.value);
   }
-
-  // Gets the user input and returns it
-  function getHumanChoice() {
-    let humanChoice = (prompt("Rock, Paper or Scissors?")).toLowerCase();
-
-    console.log(`Player picked: ${humanChoice}`);
-
-    return humanChoice;
-  }
-
-  // Receives user and computer's choices to play a single round
-  function playRound(humanChoice, computerChoice) {
-
-    // Evaluates all cases when the user wins the round against the computer
-    if ((humanChoice === "rock" && computerChoice === "scissors")
-      || (humanChoice === "scissors" && computerChoice === "paper")
-      || (humanChoice === "paper" && computerChoice === "rock")
-    ) {
-      humanScore++;
-
-      console.log(`You win! ${humanChoice} beats ${computerChoice}. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
-
-      // Case when there's a tie
-    } else if (humanChoice === computerChoice) {;
-      console.log(`This round is a tie. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
-    } else {
-      // If none of the cases where the user wins comes true, the computer wins the round
-      computerScore++;
-
-      console.log(`You lose! ${computerChoice} beats ${humanChoice}. The score is: You = ${humanScore}, Computer = ${computerScore}.`);
-    }
-  }
-
-  // Use a loop to play five rounds
-    for (let i = 1; i <= 5; i++) {
-      console.log(`⎯ Round #${i} ⎯`);
-
-    // Assign function calls in variables to pass as arguments later
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    playRound(humanSelection, computerSelection);
-    }
-
-  // Compare the final scores to decide a winner
-  let declareWinner = (humanScore > computerScore) ? `You win, congratulations! ${humanScore} vs. ${computerScore}.` :
-    (humanScore === computerScore) ? `It's over with a draw: ${humanScore} vs. ${computerScore}.` :
-    `You lose the game! ${humanScore} vs. ${computerScore}.`;
-
-  // Show who won the entire game
-  console.log(declareWinner);
 }
 
-playGame();
+// Generates a random number to compare and returns a random choice
+function getComputerChoice() {
+  let computerChoice;
+  let randomNumber = Math.random() * 10;
 
+  if (randomNumber <= 3.33) {
+    computerChoice = "ROCK";
+  } else if (randomNumber <= 6.66) {
+    computerChoice = "PAPER";
+  } else {
+    computerChoice = "SCISSORS";
+  }
+
+  console.log(`PC picked: ${computerChoice}`);
+  return computerChoice;
+}
+
+// Select the element to show the results
+const resultList = document.querySelector(".resultList");
+const showComputerChoice = document.querySelector(".computer-choice");
+
+
+// Receives user and computer's choices to play a single round
+function playRound(humanChoice, computerChoice) {
+
+  // Select the elements to show each round's result
+  const roundResult = document.createElement("li");
+  const currentRound = document.createElement("p")
+  const playerChoice = document.createElement("span");
+  const pcChoice = document.createElement("span");
+  const versus = document.createElement("span");
+  roundResult.appendChild(currentRound);
+  roundResult.appendChild(playerChoice);
+  roundResult.appendChild(versus);
+  roundResult.appendChild(pcChoice);
+
+  showComputerChoice.textContent = `${computerChoice}`;
+  currentRound.textContent = `⎯ Round #${roundCount} ⎯`;
+  playerChoice.textContent = `${humanChoice}`;
+  versus.textContent = ` vs. `;
+  pcChoice.textContent = `${computerChoice}`;
+
+  // Evaluates all cases when the user wins the round against the computer
+  if ((humanChoice === "rock" && computerChoice === "scissors")
+    || (humanChoice === "scissors" && computerChoice === "paper")
+    || (humanChoice === "paper" && computerChoice === "rock")
+  ) {
+    playerChoice.style.color = "green";
+    pcChoice.style.color = "red";
+    humanScore++;
+
+    // Case when there's a tie
+  } else if (humanChoice === computerChoice) {
+    console.log("tie");
+    roundResult.style.color = "yellow";
+  } else {
+    // If none of the cases where the user wins comes true, the computer wins the round
+    playerChoice.style.color = "red";
+    pcChoice.style.color = "green";
+    computerScore++;
+  }
+  resultList.appendChild(roundResult);
+}
+
+// Selects the form element
+let playerChoices = document.querySelector("#playerChoices");
+
+// When a button is clicked, the round begins
+playerChoices.addEventListener("click", (event) => {
+  const computerSelection = getComputerChoice();
+  const humanSelection = getHumanChoice(event);
+  
+  if (roundCount === 5) {
+    playRound(humanSelection, computerSelection);
+    // Compare the final scores to decide a winner
+    let declareWinner = (humanScore > computerScore) ? `You win, congratulations! ${humanScore} vs. ${computerScore}.` :
+      (humanScore === computerScore) ? `It's over with a draw: ${humanScore} vs. ${computerScore}.` :
+      `You lose the game! ${humanScore} vs. ${computerScore}.`;
+      
+    // Show who won the entire game
+    const finalResult = document.querySelector("#result");
+    const para = document.createElement("p");
+    para.textContent = declareWinner;
+    finalResult.appendChild(para);
+  } else {
+    playRound(humanSelection, computerSelection);
+  }
+
+  roundCount++;
+});
