@@ -4,10 +4,26 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="./script.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
     <title>Project: Rock Paper & Scissors</title>
   </head>
   <body>
-    <h1>Rock, Paper & Scissors</h1>
+    <h1 class="title">Rock, Paper & Scissors</h1>
+    <div class="game-body">
+      <form id="playerChoices">
+        <input id="rock" type="button" value="ROCK"></input>
+        <input id="paper" type="button" value="PAPER"></input>
+        <input id="scissors" type="button" value="SCISSORS"></input>
+        <div class="score">1</div>
+      </form>
+      <div class="computer-side">
+        <div class="score">1</div>
+        <div class="computer-choice"></div>
+      </div>
+    </div>
+    <div id="result">Results:</div>
+    <ul class="resultList">
+    </ul>
   </body>
 </html>
