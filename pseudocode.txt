@@ -11,3 +11,15 @@
 
 -CASES when there's a draw:
   IF humanChoice is EQUAL to computerChoice
+
+
+## CSS styling
+Create an element to show "⎯ Round #1 ⎯", and another element to show both choices
+"ROCK vs. PAPER", then have the right result be GREEN and the wrong be RED. 
+That is gonna make it understood who won.
+
+
+Do I really need to change the type of event? 
+The user can click wherever he wants, actually. I think the best approach is to restrict
+when the playRound function runs. If the user doesn't click a specified button, then
+it simply won't run.
