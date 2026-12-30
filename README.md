@@ -1,6 +1,6 @@
 # Rock, Paper or Scissors (Project)
 
-A simple rock, paper or scissors game played on the Javascript console.
+A simple rock, paper or scissors game with a minimalist IU.
 
 This project was created as part of The Odin Project, making use of everything learned about Javascript basics.
 
@@ -14,7 +14,7 @@ This project was created as part of The Odin Project, making use of everything l
 
 ## Features
 
-- Prompt pop up to input your choice
+- Minimalist IU constructed with input buttons 
 - Nice title header
 
 ## Technologies Used
@@ -31,3 +31,4 @@ This project was created as part of The Odin Project, making use of everything l
 - Write pseudocode and comments
 - Understand Errors
 - Loops
+- DOM Manipulation and Events
