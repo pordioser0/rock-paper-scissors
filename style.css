@@ -17,16 +17,33 @@ body {
   display: flex;
   justify-content: center;
   gap: 20px;
-  background-color: yellow;
+}
+
+.human-side {
+  width: 50%;
+  display: flex;
+  justify-content: right;
+}
+
+.computer-side {
+  width: 50%;
+  display: flex;
+  justify-content: left;
+}
+
+.computer-choice {
+  width: 150px;
+  align-content: center;
+  text-align: center;
+  background-color: #EFEFEF;
+  border: 1px solid black;
 }
 
 #playerChoices {
-  width: 50%;
   display: flex;
   justify-content: right;
   align-content: center;
   gap: 20px;
-  background-color:red;
 }
 
 #rock,
@@ -35,27 +52,46 @@ body {
   width: 150px;
  }
 
-.computer-side {
-  width: 50%;
-  display: flex;
-  justify-content: left;
-  background-color: blue;
-}
-
-.computer-choice {
-  width: 150px;
-  align-content: center;
-  text-align: center;
-}
-
 .score {
-  width: 50px;
+  width: 100px;
   flex-shrink: 0;
   align-content: center;
   text-align: center;
-  background-color: pink;
+  background-color: yellow;
 }
 
-#win {
+#result {
+  background-color: white;
+  text-align: center;
+}
+
+.resultList {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+li {
+ padding: 16px 0;
+}
+
+p {
+  margin: 0;
+}
+
+.winner {
   color: green;
+}
+
+.loser {
+  color: red;
+}
+
+.tie {
+  color: yellow;
+}
+
+.verdict {
+  font-size: 20px;
+  font-family: "Gloria Hallelujah", cursive;
 }
