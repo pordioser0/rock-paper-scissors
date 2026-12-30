@@ -6,7 +6,7 @@ This project was created as part of The Odin Project, making use of everything l
 
 ## Preview
 
-![Rock, Paper or Scissors Project Preview](./preview.png)
+![Rock, Paper or Scissors Project Preview](./preview1.png)
 
 ## Live Demo
 
